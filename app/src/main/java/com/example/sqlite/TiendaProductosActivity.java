@@ -85,6 +85,12 @@ public class TiendaProductosActivity extends AppCompatActivity {
             irALogin();
         });
 
+        // Ver Ubicación de la Empresa en Mapa
+        MaterialButton btnVerMapaTienda = findViewById(R.id.btnVerMapaTienda);
+        if (btnVerMapaTienda != null) {
+            btnVerMapaTienda.setOnClickListener(v -> startActivity(new Intent(this, MapaActivity.class)));
+        }
+
         // Escáner de Código de Barras / QR para búsqueda en tienda
         btnEscanearTienda.setOnClickListener(v -> {
             IntentIntegrator integrator = new IntentIntegrator(this);

@@ -1,3 +1,16 @@
 <resources>
     <string name="app_name">SQLite</string>
+
+    <!-- Google Maps API Key (reemplazar con tu clave real de Google Cloud Console si es necesario) -->
+    <string name="google_maps_key" translatable="false">AIzaSyCq4JM--e0DBKAws3xNkNzGIcKaT2ZiNsc</string>
+
+    <!-- Textos para Mapa y Ubicación -->
+    <string name="map_instruction">Toca el mapa para añadir un marcador</string>
+    <string name="location_permission_needed">Se requiere permiso de ubicación para mostrar tu posición actual</string>
+    <string name="camera_permission_needed">Se requiere permiso de cámara para tomar fotos</string>
+    <string name="img_captured_desc">Vista previa de la foto capturada</string>
+    <string name="close_preview">Cerrar vista previa</string>
+    <string name="btn_take_photo">Tomar Foto</string>
+    <string name="btn_my_location">Mi Ubicación</string>
+    <string name="btn_clear_markers">Limpiar Marcadores</string>
 </resources>
