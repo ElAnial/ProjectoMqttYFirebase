@@ -359,9 +359,17 @@ public class EditarProductoActivity extends AppCompatActivity {
             return;
         }
 
-        int stockInicial = idProducto == -1 ? Integer.parseInt(stockIniStr) : 0;
-        int stockActual = Integer.parseInt(stockActStr);
-        int stockMinimo = Integer.parseInt(stockMinStr);
+        int stockInicial;
+        int stockActual;
+        int stockMinimo;
+        try {
+            stockInicial = idProducto == -1 ? Integer.parseInt(stockIniStr) : 0;
+            stockActual = Integer.parseInt(stockActStr);
+            stockMinimo = Integer.parseInt(stockMinStr);
+        } catch (NumberFormatException e) {
+            Toast.makeText(this, "El stock debe ser un número entero válido (máximo 2.147.483.647)", Toast.LENGTH_LONG).show();
+            return;
+        }
 
         if (stockInicial < 0) {
             etStockInicial.setError("El stock inicial no puede ser negativo");

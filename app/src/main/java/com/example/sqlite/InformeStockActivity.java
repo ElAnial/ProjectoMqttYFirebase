@@ -170,6 +170,7 @@ public class InformeStockActivity extends AppCompatActivity {
 
         try {
             StringBuilder csv = new StringBuilder();
+            csv.append("\uFEFF"); // BOM UTF-8 para que Excel muestre bien las tildes
             csv.append("SKU;Nombre;Categoría;Stock Actual;Stock Mínimo;Estado;Código de Barras\n");
 
             for (Producto p : listaProductos) {
@@ -180,13 +181,13 @@ public class InformeStockActivity extends AppCompatActivity {
                     estado = "CRÍTICO";
                 }
 
-                csv.append(p.getSkuCodigo()).append(";")
-                        .append(p.getNombre()).append(";")
-                        .append(p.getNombreCategoria() != null ? p.getNombreCategoria() : "").append(";")
+                csv.append(limpiarCsv(p.getSkuCodigo())).append(";")
+                        .append(limpiarCsv(p.getNombre())).append(";")
+                        .append(limpiarCsv(p.getNombreCategoria())).append(";")
                         .append(p.getStockActual()).append(";")
                         .append(p.getStockMinimo()).append(";")
                         .append(estado).append(";")
-                        .append(p.getCodigoBarras() != null ? p.getCodigoBarras() : "").append("\n");
+                        .append(limpiarCsv(p.getCodigoBarras())).append("\n");
             }
 
             String timeStamp = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(new Date());
@@ -214,6 +215,12 @@ public class InformeStockActivity extends AppCompatActivity {
         } catch (Exception e) {
             Toast.makeText(this, "Error al exportar: " + e.getMessage(), Toast.LENGTH_LONG).show();
         }
+    }
+
+    // Evita que ";" o saltos de línea dentro de un dato rompan las columnas del CSV
+    private static String limpiarCsv(String valor) {
+        if (valor == null) return "";
+        return valor.replace(";", ",").replace("\r", " ").replace("\n", " ");
     }
 
     private static class InformeAdapter extends ArrayAdapter<Producto> {

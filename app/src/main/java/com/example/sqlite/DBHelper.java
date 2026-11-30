@@ -468,6 +468,11 @@ public class DBHelper extends SQLiteOpenHelper {
             int stockActual = c.getInt(0);
             c.close();
 
+            // Evita desbordamiento de int (stock negativo) con cantidades enormes
+            if ((long) stockActual + cantidad > Integer.MAX_VALUE) {
+                return false;
+            }
+
             java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault());
             String fechaHora = sdf.format(new java.util.Date());
 

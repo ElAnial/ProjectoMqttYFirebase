@@ -331,6 +331,13 @@ public class UsuariosActivity extends AppCompatActivity {
                 return;
             }
 
+            // El Administrador principal no puede perder su usuario ni su rol (evita quedar sin acceso)
+            boolean esAdminPrincipal = usuario.getIdUsuario() == 1 || "admin".equalsIgnoreCase(usuario.getUsername());
+            if (esAdminPrincipal && (rolSeleccionado.getIdRol() != 1 || !"admin".equalsIgnoreCase(nuevoUser))) {
+                Toast.makeText(this, "El Administrador principal debe conservar el usuario 'admin' y el rol ADMINISTRADOR", Toast.LENGTH_LONG).show();
+                return;
+            }
+
             if (dbHelper.actualizarUsuario(usuario.getIdUsuario(), nuevoUser, nuevaPass, nuevoNombre, rolSeleccionado.getIdRol())) {
                 Toast.makeText(this, "Usuario actualizado correctamente", Toast.LENGTH_SHORT).show();
                 dialogo.dismiss();
@@ -344,6 +351,12 @@ public class UsuariosActivity extends AppCompatActivity {
     private void confirmarEliminarUsuario(Usuario usuario) {
         if (usuario.getIdUsuario() == 1 || "admin".equalsIgnoreCase(usuario.getUsername())) {
             Toast.makeText(this, "No se puede eliminar el usuario Administrador principal", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        String idSesionActual = session.getUserDetails().get(SessionManager.KEY_USER_ID);
+        if (String.valueOf(usuario.getIdUsuario()).equals(idSesionActual)) {
+            Toast.makeText(this, "No puede eliminar su propio usuario mientras tiene la sesión activa", Toast.LENGTH_LONG).show();
             return;
         }
 

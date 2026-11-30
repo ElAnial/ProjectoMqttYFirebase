@@ -116,7 +116,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (session.isLoggedIn()) {
+        if (session != null && session.isLoggedIn() && dbHelper != null
+                && tvTotalProductos != null && tvStockBajoCount != null) {
             actualizarMetricas();
         }
     }

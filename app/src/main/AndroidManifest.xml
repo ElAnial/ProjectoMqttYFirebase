@@ -70,11 +70,6 @@
 
         <!-- Entradas de stock -->
         <activity
-            android:name=".SalidasActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
             android:name=".EntradasActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
