@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- ==================== FIREBASE FIRESTORE ==================== -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Bodega — Base de Datos Externa (Firebase)"
+            android:textColor="@color/black"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etCodigoFirebase"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Código producto (ej: PROD-01)"
+            android:minHeight="48dp"
+            android:inputType="textCapCharacters" />
+
+        <EditText
+            android:id="@+id/etNombreFirebase"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nombre del producto"
+            android:minHeight="48dp"
+            android:inputType="text" />
+
+        <EditText
+            android:id="@+id/etStockFirebase"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Stock / Cantidad"
+            android:minHeight="48dp"
+            android:inputType="number" />
+
+        <EditText
+            android:id="@+id/etUbicacionFirebase"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Ubicación en bodega (ej: Pasillo A-2)"
+            android:minHeight="48dp"
+            android:inputType="text" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/btnEnviarFirebase"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:text="Enviar Firebase" />
+
+            <Button
+                android:id="@+id/btnCargarFirebase"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:text="Cargar Lista" />
+        </LinearLayout>
+
+        <ListView
+            android:id="@+id/lvProductosFirebase"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:nestedScrollingEnabled="true"
+            android:background="#FAFAFA"
+            android:layout_marginBottom="20dp" />
+
+        <!-- ==================== MQTT PAHO ==================== -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mensajería en Tiempo Real (MQTT)"
+            android:textColor="@color/black"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:id="@+id/tvEstadoMqtt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="MQTT: Conectando..."
+            android:textSize="13sp"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etTopicMqtt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="bodega/ovalle/movimientos"
+            android:hint="Topic MQTT"
+            android:minHeight="48dp"
+            android:inputType="text" />
+
+        <EditText
+            android:id="@+id/etMensajeMqtt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Mensaje para el bróker (ej: Ingreso 20 cajas)"
+            android:minHeight="48dp"
+            android:inputType="text" />
+
+        <Button
+            android:id="@+id/btnEnviarMqtt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="10dp"
+            android:text="Enviar Mensaje MQTT" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mensajes recibidos en pantalla:"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="130dp"
+            android:background="#F0F0F0"
+            android:padding="8dp"
+            android:nestedScrollingEnabled="true">
+
+            <TextView
+                android:id="@+id/tvMensajesMqtt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Esperando mensajes..."
+                android:textColor="@color/black"
+                android:textSize="14sp" />
+        </ScrollView>
+
+    </LinearLayout>
+</ScrollView>

@@ -2,8 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Permisos para GPS, Mapas y Cámara -->
+    <!-- Permisos para Red, GPS, Mapas y Cámara -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.CAMERA" />
@@ -105,6 +107,12 @@
         <!-- Mapa y Ubicación Principal (Ovalle, Chile) -->
         <activity
             android:name=".MapaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Integración Firebase & Cloud MQTT Paho -->
+        <activity
+            android:name=".IntegracionCloudMqttActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
